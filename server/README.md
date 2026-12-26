@@ -1,0 +1,4 @@
+- PostgreSQL: Our relational database. It stores users, documents, conversations, and other application data.
+- pgvector: A PostgreSQL extension that allows us to store and search vector embeddings.
+- uv: a modern and excellent tool for Python project and dependency management.
+- uv is developed by Astral and is a modern alternative to the traditional Python tooling workflow.
