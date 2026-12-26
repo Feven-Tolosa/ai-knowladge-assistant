@@ -22,8 +22,6 @@ env/
 ENV/
 
 # Environment variables and secrets
-.env
-.env.*
 !.env.example
 
 # Node / frontend
@@ -47,10 +45,10 @@ logs/
 
 # Editor / IDE
 .idea/
-.vscode/
 *.swp
 *.swo
 
 # OS
 .DS_Store
 Thumbs.db
+config.bat

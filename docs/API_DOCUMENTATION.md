@@ -24,16 +24,9 @@ The endpoint descriptions below are proposed API specifications unless explicitl
 
 ### GET /
 
-**Purpose:** Returns a welcome message and application status.
+**Purpose:** Serves the application dashboard as an HTML page.
 
-**Response:**
-
-```json
-{
-  "message": "Welcome to AI Knowledge Assistant!",
-  "status": "running"
-}
-```
+**Response:** HTML document (`text/html`).
 
 **Status:** Implemented.
 
@@ -45,7 +38,33 @@ The endpoint descriptions below are proposed API specifications unless explicitl
 
 ```json
 {
-  "status": "healthy"
+  "status": "healthy",
+  "application": "AI Knowledge Assistant"
+}
+```
+
+**Status:** Implemented.
+
+### GET /api/v1/project
+
+**Purpose:** Returns project information, status, and technology stack.
+
+**Response:**
+
+```json
+{
+  "name": "AI Knowledge Assistant",
+  "version": "1.0.0",
+  "architecture": "Retrieval-Augmented Generation",
+  "status": "in development",
+  "technologies": [
+    "Python",
+    "FastAPI",
+    "PostgreSQL",
+    "pgvector",
+    "Next.js",
+    "TypeScript"
+  ]
 }
 ```
 
@@ -194,4 +213,4 @@ When adding a new endpoint:
 - API versioning and deprecation policies.
 - More detailed API tests.
 
-**Note:** Only the root and health endpoints are currently implemented. The other endpoints are proposed and should be updated as they are developed.
+**Note:** Only the root, health, and project endpoints are currently implemented. The other endpoints are proposed and should be updated as they are developed.
