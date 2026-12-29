@@ -9,6 +9,9 @@ authors = [
 requires-python = ">=3.11"
 dependencies = [
     "fastapi[standard]>=0.168.5",
+    "pypdf>=7.4.2",
+    "python-docx>=1.2.0",
+    "python-multipart>=0.0.37",
 ]
 
 [project.scripts]

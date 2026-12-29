@@ -9,6 +9,7 @@ import {
   PanelLeft,
 } from "lucide-react";
 import Link from "next/link";
+import ChatPage from "./chat/page";
 
 export default function Home() {
   return (
@@ -25,10 +26,10 @@ export default function Home() {
         </div>
 
         <div className="p-4">
-          <button className="flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-cyan-700">
+          <Link href="./chat" className="flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-cyan-700">
             <Plus size={18} />
             New conversation
-          </button>
+          </Link>
 
           <nav className="mt-7 space-y-2">
             <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">

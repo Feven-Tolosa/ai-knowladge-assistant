@@ -2,6 +2,7 @@
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
 from fastapi.responses import HTMLResponse
+from app.api.routes.documents import router as documents_router
 
 import utils.transport
 import utils.session
@@ -10,6 +11,8 @@ app = FastAPI(
     description="Document-based AI question answering using RAG.",
     version="1.0.0",
 )
+
+ app.include_router(documents_router)
 
 
 @app.get("/", response_class=HTMLResponse, tags=["General"])
