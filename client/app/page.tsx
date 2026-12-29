@@ -8,6 +8,7 @@ import {
   ArrowUp,
   PanelLeft,
 } from "lucide-react";
+import Link from "next/link";
 
 export default function Home() {
   return (
@@ -39,10 +40,13 @@ export default function Home() {
               AI Assistant
             </a>
 
-            <a className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-600 transition hover:bg-slate-50">
-              <FileText size={18} />
-              My Documents
-            </a>
+            <Link
+  href="/documents"
+  className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-600 transition hover:bg-slate-50"
+>
+  <FileText size={18} />
+  My Documents
+</Link>
           </nav>
         </div>
 
