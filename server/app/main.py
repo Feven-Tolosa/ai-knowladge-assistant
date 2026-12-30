@@ -4,15 +4,18 @@ from fastapi.responses import HTMLResponse
 from fastapi.responses import HTMLResponse
 from app.api.routes.documents import router as documents_router
 
-import utils.transport
-import utils.session
+from app.utils import transport
+from app.utils import session
+
+from app.api.routes.documents import router as documents_router
+
 app = FastAPI(
     title="AI Knowledge Assistant API",
     description="Document-based AI question answering using RAG.",
     version="1.0.0",
 )
 
- app.include_router(documents_router)
+app.include_router(documents_router)
 
 
 @app.get("/", response_class=HTMLResponse, tags=["General"])
@@ -146,7 +149,7 @@ async def health_check():
     title="AI Knowledge Assistant API",
     description="Document-based AI question answering using RAG.",
     version="1.0.0",
-)
+
 
 
 @app.get("/", response_class=HTMLResponse, tags=["General"])
@@ -286,7 +289,7 @@ async def health_check():
 
 
 @app.get("/api/v1/project", tags=["Project"])
-async def project_info():
+
 @app.get("/api/v1/project", tags=["Project"])
 async def project_info():
     return {
