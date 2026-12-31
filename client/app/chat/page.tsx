@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -24,10 +24,32 @@ type Message = {
   sources?: string[];
 };
 
+const STORAGE_KEY = "knowledge-ai-chat-messages";
+
 export default function ChatPage() {
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved) as Message[];
+        if (Array.isArray(parsed)) setMessages(parsed);
+      }
+    } catch {
+      // Ignore invalid stored data.
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+    } catch {
+      // Ignore storage errors.
+    }
+  }, [messages]);
 
   function sendMessage() {
     const question = input.trim();
@@ -75,7 +97,14 @@ export default function ChatPage() {
 
         <div className="p-4">
           <button
-            onClick={() => setMessages([])}
+            onClick={() => {
+              setMessages([]);
+              try {
+                localStorage.removeItem(STORAGE_KEY);
+              } catch {
+                // Ignore storage errors.
+              }
+            }}
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-600 px-4 py-3 text-sm font-semibold text-white hover:bg-cyan-700"
           >
             <Plus size={18} />
